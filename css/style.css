@@ -1,0 +1,81 @@
+:root{--ink:#161616;--panel:#f5f5f7;--line:#e2e2e5;--red:#e5202b;--grey:#6e6e73;--bs-body-bg:#fff;--bs-body-color:var(--ink);--bs-body-font-family:"Manrope",system-ui,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:"Manrope",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.03em;line-height:1.05}
+h2{font-size:clamp(1.8rem,3.5vw,2.6rem)}
+.promo{background:var(--ink);color:#fff;text-align:center;font-size:.85rem;padding:.5rem 1rem}
+.site-head{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px}
+.inner nav a{color:var(--ink);text-decoration:none;font-weight:600;margin-right:1.4rem}
+.inner nav a:hover{color:var(--red)}
+.brand{font-weight:800;font-size:1.4rem;letter-spacing:-.04em;color:var(--ink);text-decoration:none}
+.cart-btn{justify-self:end;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:.45rem 1rem;font-weight:700}
+.cart-btn span{background:var(--red);border-radius:999px;padding:0 .5rem;margin-left:.3rem}
+.btn-pill{display:inline-block;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:999px;padding:.75rem 1.6rem;font-weight:700;text-decoration:none;cursor:pointer}
+.btn-pill:hover{background:var(--ink);color:#fff}
+.btn-pill.dark{background:var(--ink);color:#fff}.btn-pill.dark:hover{background:#000}
+.btn-pill.sm{padding:.4rem 1.1rem}.btn-pill.sm.active{background:var(--ink);color:#fff}
+.btn-pill.light{background:#fff;border-color:#fff;color:var(--ink)}.btn-pill.light:hover{background:#ddd;color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* hero */
+.hero{position:relative;min-height:min(88vh,780px);display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fff 0%,#e8eaee 75%)}
+.hero-bg{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:clamp(14rem,38vw,34rem);letter-spacing:-.06em;color:rgba(22,22,22,.06);user-select:none}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.fallback3d{position:absolute;inset:10% 15%;display:grid;place-items:center}
+.hero-copy{position:relative;z-index:2;padding-bottom:5.5rem;pointer-events:none}
+.hero-copy>*{pointer-events:auto}
+.hero h1{font-size:clamp(2.6rem,6vw,5rem)}
+.hero p{color:var(--grey);font-size:1.1rem;margin:.8rem 0 1.4rem}
+.swatches{position:absolute;right:max(1.5rem,5vw);bottom:2rem;display:flex;gap:.6rem;z-index:2}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.sw.active{box-shadow:0 0 0 2px var(--ink)}
+/* benefits */
+.benefits{border-bottom:1px solid var(--line)}
+.benefits .container{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;padding:2.5rem 12px}
+.benefits h3{font-size:1.2rem}.benefits p{color:var(--grey);margin:.3rem 0 0}
+/* product cards */
+.pcard{background:var(--panel);border-radius:20px;height:100%;display:flex;flex-direction:column;overflow:hidden;transform-style:preserve-3d}
+.pimg{position:relative;display:block;width:100%;border:0;padding:0;background:#ececef;cursor:zoom-in}
+.shoe img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.badge-no{position:absolute;top:12px;left:12px;background:#fff;border-radius:999px;font-size:.78rem;font-weight:700;padding:.2rem .75rem}
+.view-hint{position:absolute;right:12px;bottom:12px;background:var(--ink);color:#fff;border-radius:999px;font-size:.78rem;font-weight:600;padding:.25rem .8rem}
+.pbody{padding:1.2rem;display:flex;flex-direction:column;flex:1;transform:translateZ(30px)}
+.pbody h3{font-size:1.35rem}
+.meta{color:var(--grey);font-size:.9rem}
+.price{font-weight:700}.was{color:var(--grey);text-decoration:line-through;font-weight:400;margin-left:.4rem}
+.ph{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:.8rem;background:#ececef}
+.ph small{color:var(--grey);font-size:.7rem;text-align:center}
+/* viewer */
+.modal-content{border-radius:24px}
+.stage{position:relative;aspect-ratio:4/3;background:#ececef;border-radius:16px;overflow:hidden}
+#vStage{position:absolute;inset:0}
+#vStage img,#vStage .ph,#v3d{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:auto}
+#v3d{touch-action:pan-y;cursor:grab}
+.nav-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:42px;height:42px;border:0;border-radius:50%;background:#fff;font-size:1.5rem;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.prev{left:10px}.next{right:10px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:.5rem}
+.thumb{padding:0;border:2px solid transparent;border-radius:10px;background:#ececef;overflow:hidden;font-weight:700;font-size:.85rem;aspect-ratio:4/3}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.active{border-color:var(--ink)}
+/* join + footer */
+.join{background:var(--ink);color:#fff;text-align:center;padding:4rem 0}
+.join p{color:#b5b5ba}
+.join .form-control{max-width:340px;border-radius:999px;padding:.75rem 1.2rem}
+.foot{background:var(--ink);color:#fff;padding:3rem 0 2rem;border-top:1px solid #2c2c2e}
+.foot h4{font-size:1rem;margin-bottom:.8rem}
+.foot a{display:block;color:#b5b5ba;text-decoration:none;margin-bottom:.4rem}.foot a:hover{color:#fff}
+.fine{color:#8a8a8f;font-size:.85rem;margin:2rem 0 0}
+/* cart */
+.cart-row{display:grid;grid-template-columns:84px 1fr auto;gap:.8rem;align-items:center;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.cart-row .shoe{border-radius:10px;overflow:hidden}
+.qty button{width:28px;height:28px;border:1px solid var(--ink);border-radius:50%;background:none;line-height:1}
+svg{max-width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (max-width:640px){.inner nav a:not(:first-child){display:none}}
+
+/* keep the hero shoe clear of the headline */
+#heroCanvas,.fallback3d{inset:0 0 auto 0;height:62%}
+.hero h1{font-size:clamp(2.2rem,4.5vw,4rem)}
+.hero-copy h1,.hero-copy p{max-width:11em}
+@media (min-width:992px){#heroCanvas,.fallback3d{inset:0 0 0 auto;width:68%;height:100%}}
+.shoe img{object-fit:contain}

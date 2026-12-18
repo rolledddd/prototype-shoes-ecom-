@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proto Court | Prototype sneaker drops</title>
+  <meta name="description" content="Numbered prototype sneaker releases in small runs.">
+  <meta name="theme-color" content="#161616">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="promo">New: numbered prototype runs. When a sample sells out, it is closed.</div>
+  <header class="site-head">
+    <div class="container inner">
+      <nav aria-label="Main"><a href="#shop">Shop</a><a href="#why">Why Proto</a><a href="#join">Join the list</a></nav>
+      <a class="brand" href="#top" id="brandName">Proto Court</a>
+      <button class="cart-btn" data-bs-toggle="offcanvas" data-bs-target="#cart" aria-label="Open cart">Cart <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-bg" id="heroWord" aria-hidden="true">01</div>
+    <canvas id="heroCanvas" aria-label="Interactive 3D sneaker. Drag to rotate."></canvas>
+    <div class="hero-copy container">
+      <h1 id="heroName"></h1>
+      <p id="heroTag"></p>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="#shop" class="btn-pill dark">Shop now</a>
+        <button class="btn-pill" id="heroView">View all angles</button>
+      </div>
+    </div>
+    <div class="swatches" id="swatches" role="group" aria-label="Choose colorway"></div>
+  </section>
+
+  <section class="benefits" id="why">
+    <div class="container">
+      <div><h3>Nationwide delivery</h3><p>Edit this line with your real shipping terms.</p></div>
+      <div><h3>Easy returns</h3><p>Edit this line with your real return policy.</p></div>
+      <div><h3>Numbered runs</h3><p>Each prototype is released in a limited, numbered batch.</p></div>
+    </div>
+  </section>
+
+  <main class="container py-5" id="shop">
+    <div class="d-flex flex-wrap gap-3 justify-content-between align-items-end mb-4">
+      <h2 class="m-0">Featured prototypes</h2>
+      <div class="d-flex flex-wrap gap-2">
+        <div class="d-flex gap-2" id="filters" role="group" aria-label="Filter by cut">
+          <button class="btn-pill sm active" data-filter="all">All</button>
+          <button class="btn-pill sm" data-filter="High">High</button>
+          <button class="btn-pill sm" data-filter="Low">Low</button>
+        </div>
+        <select class="form-select w-auto rounded-pill" id="sort" aria-label="Sort products">
+          <option value="no">Sample number</option>
+          <option value="asc">Price: low to high</option>
+          <option value="desc">Price: high to low</option>
+        </select>
+      </div>
+    </div>
+    <div class="row g-4" id="grid"></div>
+  </main>
+
+  <section class="join" id="join">
+    <div class="container">
+      <h2>Join our list</h2>
+      <p>Get first access to the next numbered run.</p>
+      <form id="nl" class="d-flex flex-wrap gap-2 justify-content-center" novalidate>
+        <input type="email" class="form-control" id="nlEmail" placeholder="Email address" aria-label="Email address" required>
+        <button class="btn-pill light" type="submit">Sign up</button>
+      </form>
+      <p id="nlMsg" class="mt-3 mb-0" role="status"></p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-6 col-md-3"><h4>Shop</h4><a href="#shop">All prototypes</a><a href="#shop">High tops</a><a href="#shop">Low tops</a></div>
+        <div class="col-6 col-md-3"><h4>Support</h4><a href="#">Sizing</a><a href="#">Shipping</a><a href="#">Returns</a></div>
+        <div class="col-6 col-md-3"><h4>Company</h4><a href="#">About</a><a href="#">Contact</a></div>
+        <div class="col-6 col-md-3"><h4>Follow</h4><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Facebook</a></div>
+      </div>
+      <p class="fine" id="year"></p>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="viewer" tabindex="-1" aria-labelledby="vTitle" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header border-0"><h3 class="modal-title" id="vTitle"></h3><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body"><div class="row g-4">
+        <div class="col-lg-8">
+          <div class="stage">
+            <div id="vStage"></div>
+            <button class="nav-btn prev" data-step="-1" aria-label="Previous view">&lsaquo;</button>
+            <button class="nav-btn next" data-step="1" aria-label="Next view">&rsaquo;</button>
+          </div>
+          <p class="meta my-2" id="vLabel"></p>
+          <div class="thumbs" id="vThumbs"></div>
+        </div>
+        <div class="col-lg-4 d-flex flex-column gap-3">
+          <p class="price fs-4 m-0" id="vPrice"></p>
+          <label for="vSize" class="meta">Size</label>
+          <select id="vSize" class="form-select"></select>
+          <button class="btn-pill dark" id="vAdd">Add to cart</button>
+          <p class="meta">Drag the 3D view to turn the shoe. Arrow keys switch views.</p>
+        </div>
+      </div></div>
+    </div></div>
+  </div>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cart">
+    <div class="offcanvas-header"><h5 class="offcanvas-title">Your cart</h5><button class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cartItems" class="flex-grow-1"></div>
+      <div class="d-flex justify-content-between fw-bold fs-5 my-3"><span>Subtotal</span><span id="subtotal"></span></div>
+      <button class="btn-pill dark w-100" id="checkout">Checkout</button>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toast" class="toast text-bg-dark" role="status"><div class="toast-body" id="toastMsg"></div></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/shoe3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
